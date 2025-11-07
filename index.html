@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geolocalização</title>
+    <!-- css do leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <style>
+        #map{
+            /* configuracao de altura e largura do mapa */
+            height: 400px;
+            width: 100%;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Localização</h1>
+    <h2></h2>
+    <!-- elemento que coloca o mapa na tela -->
+    <div id="map"></div>
+    <!-- script do leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+    <script>
+        // cria o mapa com suas configuracoes
+        var map;
+        var map = L.map('map', {center: [51.505, -0.09],zoom: 13});
+
+        // adiciona o titulo do canto
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+	}).addTo(map);
+
+        // adiciona o  pino no mapa
+        const marker01 = L.marker([51.5, -0.09]).addTo(map);
+        //** posso colocar um balao no pino chamando .openPopup()
+        //const marker02 = L.marker([51.0, -0.09]).addTo(map)
+		//.bindPopup("oi").openPopup();
+
+        // adiciona uma marcacao na forma de circulo
+        var circle = L.circle([51.508, -0.11], {
+            color: 'red',
+            fillColor: '#f03',
+            fillOpacity: 0.5,
+            radius: 500
+        }).addTo(map);
+
+        // adiciona uma marcacao na forma de poligono
+        var polygon = L.polygon([
+            [51.509, -0.08],
+            [51.503, -0.06],
+            [51.51, -0.047]
+        ]).addTo(map);
+
+        // adiciona balao a um objeto especifico
+        marker.bindPopup("<b>Eu sou um pino</b>").openPopup();
+        circle.bindPopup("sou um ciculo");
+        polygon.bindPopup("sou um poligono");
+
+        // balao fixo em um lugar do mapa
+        var popup = L.popup()
+        .setLatLng([51.513, -0.09])
+        .setContent("sou popup")
+        .openOn(map);
+
+    </script>
+</body>
+</html>
